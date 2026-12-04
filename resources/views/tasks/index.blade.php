@@ -8,6 +8,7 @@
                     <th>Title</th>
                     <th>Creation Date</th>
                     <th>Status</th>
+                    <th>Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -16,10 +17,13 @@
                         <td>{{ $task->title }}</td>
                         <td>{{ $task->created_at->format('M j, Y') }}</td>
                         <td>{{ $task->status }}</td>
+                        <td>
+                            <a href="{{ route('tasks.edit', $task) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                        </td>
                     </tr>
                 @empty
                     <tr>
-                        <td colspan = "3" class = "text-center text-muted">No tasks yet.</td>
+                        <td colspan = "4" class = "text-center text-muted">No tasks yet.</td>
                     </tr>
                 @endforelse
             </tbody>
