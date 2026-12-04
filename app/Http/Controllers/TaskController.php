@@ -29,7 +29,14 @@ class TaskController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string'],
+            'status' => ['required', 'in:pending,completed'],
+        ]);
+
+        Task::create($validated);
+        return redirect()->route('tasks.index')->with('success', 'Task created successfully.');
     }
 
     /**

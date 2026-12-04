@@ -6,4 +6,3 @@ use App\Http\Controllers\TaskController;
 Route::redirect("/","/tasks");
 
 Route::resource('tasks',TaskController::class);
-
