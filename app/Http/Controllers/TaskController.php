@@ -12,7 +12,7 @@ class TaskController extends Controller
      */
     public function index()
     {
-        $tasks = Task::latest()->all();
+        $tasks = Task::latest()->get();
         return view('tasks.index', compact('tasks'));
     }
 
@@ -21,7 +21,7 @@ class TaskController extends Controller
      */
     public function create()
     {
-        return view("tasks.create");
+        return view('tasks.create');
     }
 
     /**
