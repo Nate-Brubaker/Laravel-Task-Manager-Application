@@ -12,8 +12,8 @@ class TaskController extends Controller
      */
     public function index()
     {
-        $tasks = Task::all();
-        return view("tasks.index", compact("tasks"));
+        $tasks = Task::latest()->all();
+        return view('tasks.index', compact('tasks'));
     }
 
     /**
