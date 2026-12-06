@@ -73,5 +73,6 @@
             </div>
         </div>
     @endforeach
+    {{ $tasks->links('pagination::bootstrap-4') }}
     <a href="{{ route('tasks.create') }}" class="btn btn-primary">Create Task</a>
 @endsection
