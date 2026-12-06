@@ -1,59 +1,98 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Laravel Task Manager
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A simple task manager built with Laravel and Bootstrap 4. You can create, view, edit and delete tasks, and mark each task as Pending or Completed.
 
-## About Laravel
+## Features
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Create a task with a title (required), description (optional) and status (Pending or Completed)
+- View all tasks in a table showing title, creation date and status, newest first, 10 per page
+- Edit a task, with the same validation as creating one
+- Delete a task after confirming in a Bootstrap modal
+- Switch a task between Pending and Completed with one click
+- Completed tasks show a green badge and a greyed-out row; pending tasks show a yellow badge
+- Validation errors appear under each field, and a success message appears after every change
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Tech stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Laravel 12 (PHP 8.2+)
+- SQLite database
+- Blade templates
+- Bootstrap 4.6 (loaded from a CDN)
+- Pest for tests
 
-## Learning Laravel
+## Approach
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- **Model and migration:** one `Task` model and one `tasks` table. The `status` column is an enum, so the database only accepts `pending` or `completed`. The model's `$fillable` list protects against mass assignment.
+- **Routes:** `Route::resource` creates the standard RESTful routes for tasks. The `show` route is removed because the list and the edit form already show everything. One extra `PATCH` route toggles a task's status.
+- **Controller:** `TaskController` validates input in `store()` and `update()` and saves only the validated data. Route model binding loads each task from the URL and returns a 404 if it doesn't exist.
+- **Views:** a shared layout (`layouts/app.blade.php`) holds the Bootstrap setup and success messages. The create and edit pages share one form partial (`tasks/_form.blade.php`), so the fields are only written once.
+- **Status toggle:** a small form rather than a link, because it changes data. Links send GET requests, which shouldn't change anything.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Assumptions
 
-## Laravel Sponsors
+- It's a single-user app, so there's no login.
+- Tasks are listed newest first.
+- The list shows the creation date only, not the time.
+- Bootstrap is loaded from a CDN, so the pages need an internet connection to be styled.
+- Statuses are stored in lowercase (`pending`, `completed`) and displayed with a capital letter.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Setup
 
-### Premium Partners
+### Requirements
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+- PHP 8.2 or higher
+- Composer
 
-## Contributing
+### Steps
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. Clone the repository and go into the folder:
 
-## Code of Conduct
+   ```bash
+   git clone https://github.com/Nate-Brubaker/Laravel-Task-Manager-Application.git
+   cd Laravel-Task-Manager-Application
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+2. Install the PHP dependencies:
 
-## Security Vulnerabilities
+   ```bash
+   composer install
+   ```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+3. Create your environment file and app key:
 
-## License
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+   On Windows Command Prompt, use `copy .env.example .env` instead of `cp`.
+
+4. Create the database tables:
+
+   ```bash
+   php artisan migrate
+   ```
+
+   If it asks whether to create the SQLite database file, answer **yes**.
+
+5. Start the server:
+
+   ```bash
+   php artisan serve
+   ```
+
+6. Open http://127.0.0.1:8000 in your browser.
+
+### Running the tests
+
+```bash
+php artisan test
+```
+
+## Bonus features
+
+- **Pagination:** the task list shows 10 tasks per page, using `paginate(10)` in the controller and Bootstrap 4 page links (`$tasks->links('pagination::bootstrap-4')`) in the view.
+
+- One-click button to switch a task between Pending and Completed, without opening the edit form
+- Success messages after creating, updating, deleting and changing status
+- A message when there are no tasks yet
