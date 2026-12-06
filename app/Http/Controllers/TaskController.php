@@ -78,4 +78,13 @@ class TaskController extends Controller
         $task->delete();
         return redirect()->route('tasks.index')->with('success','Task deleted successfully');
     }
+
+    public function toggle(Task $task)
+    {
+        $task->update([
+            'status' => $task->status === "completed" ? "pending" : "completed",
+        ]);
+
+        return redirect()->route("tasks.index")->with("success","Task status updated.");
+    }
 }

@@ -13,11 +13,24 @@
             </thead>
             <tbody>
                 @forelse ($tasks as $task)
-                    <tr>
+                    <tr class="{{ $task->status == 'completed' ? 'text-muted' : '' }}">
                         <td>{{ $task->title }}</td>
                         <td>{{ $task->created_at->format('M j, Y') }}</td>
-                        <td>{{ $task->status }}</td>
                         <td>
+                            @if ($task->status === 'completed')
+                                <span class="badge badge-success">Completed</span>
+                            @else
+                                <span class="badge badge-warning">Pending</span>
+                            @endif
+                        </td>
+                        <td>
+                            <form action="{{ route('tasks.toggle', $task) }}" method="POST" class="d-inline">
+                                @csrf
+                                @method("PATCH")
+                                <button type="submit" class="btn btn-sm btn-outline-success">
+                                    {{ $task->status === 'completed' ? 'Mark Pending' : 'Mark Completed' }}
+                                </button>
+                            </form>
                             <a href="{{ route('tasks.edit', $task) }}" class="btn btn-sm btn-outline-primary">Edit</a>
                             <button type="button" class="btn btn-sm btn-outline-danger"
                                 data-toggle="modal" data-target="#deleteModal-{{ $task->id }}">
@@ -33,6 +46,8 @@
             </tbody>
         </table>
     </div>
+
+    {{-- Delete confirmation modals --}}
     @foreach($tasks as $task)
         <div class="modal fade" id="deleteModal-{{ $task->id }}" tabindex="-1" aria-hidden="true">
             <div class="modal-dialog">
