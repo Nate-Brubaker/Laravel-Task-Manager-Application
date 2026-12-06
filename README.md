@@ -67,13 +67,12 @@ A simple task manager built with Laravel and Bootstrap 4. You can create, view, 
 
    On Windows Command Prompt, use `copy .env.example .env` instead of `cp`.
 
-4. Create the database tables:
+4. Create the SQLite database file and the tables:
 
    ```bash
+   php -r "touch('database/database.sqlite');"
    php artisan migrate
    ```
-
-   If it asks whether to create the SQLite database file, answer **yes**.
 
 5. Start the server:
 
@@ -92,6 +91,8 @@ php artisan test
 ## Bonus features
 
 - **Pagination:** the task list shows 10 tasks per page, using `paginate(10)` in the controller and Bootstrap 4 page links (`$tasks->links('pagination::bootstrap-4')`) in the view.
+
+### Extras beyond the brief
 
 - One-click button to switch a task between Pending and Completed, without opening the edit form
 - Success messages after creating, updating, deleting and changing status
