@@ -1,4 +1,4 @@
-@extends("layouts.app")
+@extends('layouts.app')
 
 @section('content')
     <div class="table-responsive">
@@ -13,7 +13,7 @@
             </thead>
             <tbody>
                 @forelse ($tasks as $task)
-                    <tr class="{{ $task->status == 'completed' ? 'text-muted' : '' }}">
+                    <tr class="{{ $task->status === 'completed' ? 'text-muted' : '' }}">
                         <td>{{ $task->title }}</td>
                         <td>{{ $task->created_at->format('M j, Y') }}</td>
                         <td>
@@ -26,7 +26,7 @@
                         <td>
                             <form action="{{ route('tasks.toggle', $task) }}" method="POST" class="d-inline">
                                 @csrf
-                                @method("PATCH")
+                                @method('PATCH')
                                 <button type="submit" class="btn btn-sm btn-outline-success">
                                     {{ $task->status === 'completed' ? 'Mark Pending' : 'Mark Completed' }}
                                 </button>

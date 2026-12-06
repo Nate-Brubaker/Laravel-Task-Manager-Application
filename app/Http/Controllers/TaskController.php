@@ -40,14 +40,6 @@ class TaskController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     */
-    public function show(Task $task)
-    {
-        //
-    }
-
-    /**
      * Show the form for editing the specified resource.
      */
     public function edit(Task $task)
@@ -82,9 +74,9 @@ class TaskController extends Controller
     public function toggle(Task $task)
     {
         $task->update([
-            'status' => $task->status === "completed" ? "pending" : "completed",
+            'status' => $task->status === 'completed' ? 'pending' : 'completed',
         ]);
 
-        return redirect()->route("tasks.index")->with("success","Task status updated.");
+        return redirect()->route('tasks.index')->with('success','Task status updated.');
     }
 }
